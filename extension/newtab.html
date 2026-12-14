@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getti</title>
+  <link rel="icon" href="icons/icon48.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <header class="top">
+    <div class="brand">
+      <canvas id="brandDog" width="68" height="72"></canvas>
+      <div>
+        <div class="brand-name">GETTI</div>
+        <div class="brand-sub" id="tagline"></div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="lblToday"></span><b id="statToday">0</b></div>
+      <div class="stat"><span id="lblStreak"></span><b id="statStreak">0</b></div>
+      <div class="stat"><span id="lblLaunched"></span><b id="statLaunched">0</b></div>
+    </div>
+    <div class="tools">
+      <button class="btn small" id="btnMenu" data-act="menu"></button>
+    </div>
+  </header>
+
+  <main>
+    <div id="compass"></div>
+    <section id="rollover" class="card roll" hidden></section>
+    <section id="today" class="card today" hidden></section>
+    <section id="yearmap" class="card map" hidden></section>
+    <div id="sites"></div>
+    <section id="stars" class="card stars" hidden></section>
+  </main>
+
+  <div id="ground"></div>
+  <div id="dog"><div id="bubble" hidden></div><canvas id="dogCanvas" width="102" height="108"></canvas></div>
+
+  <canvas id="fx"></canvas>
+  <div id="floaters"></div>
+  <div id="banner" hidden><div class="banner-line1"></div><div class="banner-line2"></div></div>
+
+  <div id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true"></div></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+
+  <script src="core.js"></script>
+  <script src="sprites.js"></script>
+  <script src="fx.js"></script>
+  <script src="poster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

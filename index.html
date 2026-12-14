@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Getti — a pixel dog that keeps your yearly goals</title>
+  <link rel="icon" href="extension/icons/icon48.png">
+  <style>
+    @font-face { font-family: 'Fusion Pixel'; src: url('extension/fonts/fusion-pixel-12px-zh_hans.woff2') format('woff2'); font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; font: 17px/1.6 'Fusion Pixel', 'PingFang SC', 'Microsoft YaHei', monospace;
+      color: #f6f1e4; background: linear-gradient(#17183a, #2c2f66) fixed; -webkit-font-smoothing: none; }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 20px 160px; }
+    h1 { font-weight: normal; font-size: 44px; line-height: 1.1; letter-spacing: 4px; color: #ffcc33; text-shadow: 3px 3px 0 #15131f; margin: 0 0 8px; }
+    h2 { font-weight: normal; font-size: 22px; color: #ffcc33; margin: 36px 0 8px; }
+    p { margin: 8px 0; }
+    .sub { color: #a3abd6; }
+    .card { background: #262b55; border: 4px solid #15131f; box-shadow: 6px 6px 0 #15131f; padding: 16px 20px; margin-top: 20px; }
+    ol { margin: 8px 0; padding-left: 26px; }
+    li { margin: 4px 0; }
+    a { color: #3fd0ff; }
+    code { background: #171a36; border: 2px solid #15131f; padding: 0 6px; }
+    .hint { position: fixed; right: 16px; bottom: 84px; color: #ffcc33; text-align: right; animation: bob 1s steps(2) infinite; pointer-events: none; }
+    @keyframes bob { 50% { transform: translateY(4px); } }
+    @media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>GETTI</h1>
+    <p class="sub">A pixel dog that lives at the edge of your browser and keeps your yearly goals.<br>一只住在浏览器边上的像素小狗，陪你把一年的目标一格一格充满。</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">Try it on this page · 就在这个页面试试</h2>
+      <ol>
+        <li>Getti is resting at the bottom right, half his head showing. Hover and he climbs out.<br><span class="sub">小狗趴在右下角，只露半个头。鼠标移上去它会钻出来。</span></li>
+        <li>Click him. Write a yearly goal, or load the example.<br><span class="sub">点它，写一个年度目标，或者载入示例。</span></li>
+        <li>Press the charge button and watch the page.<br><span class="sub">点充能按钮，看看整个页面。</span></li>
+        <li>Drag him anywhere. Wait a minute and he goes for a stroll.<br><span class="sub">可以把它拖到任何地方。等一两分钟，它会自己出来溜达。</span></li>
+      </ol>
+      <p class="sub">This demo keeps its data in this browser only. · 演示数据只保存在你的浏览器里。</p>
+    </div>
+
+    <h2>How it works · 玩法</h2>
+    <p>Three levels of goals. A goal is finished once, or by doing it a number of times. Goals with sub-goals are charged by them. Every click fuels a rocket; a full rocket launches.</p>
+    <p class="sub">目标分三级。目标可以是一次完成，也可以是累计次数。有子目标的目标由子目标充能。每点一次给火箭加一格燃料，充满就发射。</p>
+
+    <h2>Install · 安装</h2>
+    <p>Getti is a Chrome extension. Download the code from <a href="https://github.com/Might233/getti">GitHub</a>, open <code>chrome://extensions</code>, turn on Developer mode, choose “Load unpacked” and pick the <code>extension</code> folder.</p>
+    <p class="sub">Getti 是一个 Chrome 扩展。从 GitHub 下载代码，打开 chrome://extensions，开启“开发者模式”，点“加载已解压的扩展程序”，选择 extension 文件夹。</p>
+  </main>
+  <div class="hint" id="hint">Getti is down here ↓<br>小狗在这里 ↓</div>
+
+  <script src="demo/chrome-shim.js"></script>
+  <script src="extension/core.js"></script>
+  <script src="extension/sprites.js"></script>
+  <script src="extension/fx.js"></script>
+  <script src="extension/pet.js"></script>
+  <script>
+    // The pointer goes away once it has done its job.
+    setTimeout(() => { document.getElementById('hint').hidden = true; }, 12000);
+  </script>
+</body>
+</html>

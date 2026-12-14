@@ -1,0 +1,95 @@
+/* The panel: the whole goal tool in 380px. Shown next to the page pet and as the toolbar popup. */
+html { min-height: 0; }
+body.popup { width: 380px; max-width: 100%; min-height: 0; padding: 0 12px 12px; font-size: 15px; overflow-x: hidden; background: #1b2049; }
+body.popup.framed { width: auto; }
+.p-top { position: sticky; top: 0; z-index: 5; background: #1b2049; padding-top: 10px; margin: 0 -12px 10px; padding-left: 12px; padding-right: 12px; }
+.p-head { display: flex; align-items: center; gap: 10px; }
+.p-head-main { flex: 1; min-width: 0; }
+.p-title { font-size: 18px; line-height: 1.2; color: var(--gold); }
+.p-sub { font-size: 13px; color: var(--muted); }
+.p-sub.on { color: var(--green); }
+.p-streak { text-align: center; color: var(--muted); font-size: 12px; display: flex; flex-direction: column; }
+.p-streak b { font-weight: normal; font-size: 26px; line-height: 1; color: var(--gold); }
+.p-tabs { display: flex; gap: 0; margin-top: 10px; border-bottom: 3px solid var(--ink); }
+.p-tab { flex: 1; font: inherit; font-size: 14px; color: var(--muted); background: transparent; border: 3px solid transparent; border-bottom: 0; padding: 4px 0; cursor: pointer; }
+.p-tab:hover { color: var(--text); }
+.p-tab.on { color: var(--ink); background: var(--gold); border-color: var(--ink); }
+.p-tab:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+#view { display: flex; flex-direction: column; gap: 8px; }
+.p-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.p-hint { font-size: 13px; color: var(--muted); margin: 0; }
+.p-warn { font-size: 13px; color: #ff9c7a; margin: 0; }
+
+/* goal rows */
+.g-row { background: var(--panel); border: 3px solid var(--ink); padding: 6px 8px; display: grid; grid-template-columns: auto 1fr auto; gap: 0 8px; align-items: center; }
+.g-row.lv2 { background: var(--panel-2); }
+.g-row.is-done .g-title { color: var(--muted); }
+.g-rocket { width: 22px; display: flex; justify-content: center; align-items: flex-end; }
+.g-main { min-width: 0; font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; }
+.g-main:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+.g-path { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-title { overflow-wrap: anywhere; line-height: 1.3; margin-bottom: 3px; }
+.lv1 > .g-main .g-title { font-size: 17px; }
+.g-row .gauge { height: 10px; border-width: 2px; }
+.g-row .gauge-label { font-size: 12px; margin-top: 1px; }
+.g-row .meta { font-size: 12px; }
+.g-row .charge-btn { font-size: 15px; padding: 6px 10px; box-shadow: 3px 3px 0 var(--ink); }
+.g-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; background: #171a36; border: 3px solid var(--ink); border-top: 0; margin-top: -8px; }
+.g-tools .chip { margin: 0; padding: 1px 7px; }
+.chip.danger:hover, .chip.danger.arm { color: var(--ink); background: var(--red); border-color: var(--ink); }
+.g-kids { display: flex; flex-direction: column; gap: 8px; margin-left: 10px; padding-left: 8px; border-left: 3px solid var(--line); }
+.g-fold { font: inherit; font-size: 12px; color: var(--muted); background: none; border: 0; padding: 0 2px; cursor: pointer; }
+.g-fold:hover { color: var(--text); }
+
+/* forms */
+.p-quick { display: flex; gap: 6px; }
+.p-quick input, .p-form input[type="text"], .p-form input[type="number"], .p-form input[type="date"], .p-form select, .p-set select {
+  font: inherit; color: var(--text); background: #171a36; border: 3px solid var(--ink); padding: 6px 8px; width: 100%; min-width: 0;
+}
+.p-quick input::placeholder, .p-form input::placeholder { color: #6f78a8; }
+.p-quick .btn { flex: none; }
+.p-form { display: flex; flex-direction: column; gap: 10px; }
+.p-form h3 { margin: 0; font-size: 18px; color: var(--gold); }
+.p-form label, .p-form .label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 13px; }
+.p-form .seg label { flex-direction: row; }
+.p-form .seg span { padding: 5px; font-size: 14px; }
+.p-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 2px; }
+.p-back { align-self: flex-start; }
+
+/* onboarding */
+.p-empty { background: var(--panel); border: 3px solid var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.p-empty h3 { margin: 0; font-size: 18px; color: var(--gold); }
+.p-empty .steps { margin: 0; gap: 6px; font-size: 14px; }
+.p-empty .steps b { width: 22px; height: 22px; line-height: 18px; }
+
+/* year */
+.y-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.y-stats .mstat { background: var(--panel); border: 3px solid var(--ink); padding: 4px 6px; font-size: 11px; }
+.y-stats .mstat b { font-size: 20px; }
+.y-stats .mstat.big b { font-size: 20px; }
+.y-map { background: var(--panel); border: 3px solid var(--ink); padding: 8px; }
+.y-map .map-months { height: 14px; font-size: 10px; }
+.y-map .map-grid { grid-template-rows: repeat(7, 4px); grid-auto-columns: 4px; gap: 1px; }
+.y-map .cell { width: 4px; height: 4px; }
+.y-map { overflow: hidden; }
+.y-map .cell.now { box-shadow: 0 0 0 1px var(--text); }
+.y-sub { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.popup .compass-btn { font-size: 14px; padding: 2px 10px; flex-direction: column; gap: 2px; }
+.popup .star-list { margin-top: 0; gap: 6px; }
+.popup .star-chip { font-size: 13px; padding: 2px 8px; }
+.popup .archive { margin-top: 4px; }
+.popup .archive h3 { font-size: 13px; margin-bottom: 4px; }
+.p-card { background: var(--panel); border: 3px solid var(--gold); padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.p-card h3 { margin: 0; font-size: 17px; color: var(--gold); }
+#poster { width: 100%; height: auto; border: 3px solid var(--ink); }
+
+/* settings */
+.p-set { display: flex; flex-direction: column; gap: 8px; }
+.p-set .set-row { font-size: 14px; }
+.p-set .set-row select { width: auto; padding: 3px 6px; }
+.p-set .set-group { gap: 8px; padding-top: 8px; }
+.btn.arm { background: var(--red); color: var(--ink); }
+
+#pNote { position: sticky; bottom: 0; margin-top: 8px; padding: 5px 10px; text-align: center; color: var(--ink); background: var(--gold); border: 3px solid var(--ink); overflow-wrap: anywhere; }
+.popup main { position: static; max-width: none; margin: 0; padding: 0; gap: 8px; }
+.g-fold { align-self: flex-start; margin: -4px 0 -2px 4px; }

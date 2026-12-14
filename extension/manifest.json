@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Getti — Rocket Goals",
+  "version": "0.4.0",
+  "description": "Charge your yearly goals like rockets, one click at a time, with Getti the dog.",
+  "action": {
+    "default_title": "Getti",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "core.js",
+        "sprites.js",
+        "fx.js",
+        "pet.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "popup.html"
+      ],
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ]
+    }
+  ]
+}

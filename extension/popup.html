@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Getti</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="popup">
+  <header class="p-top">
+    <div class="p-head">
+      <canvas id="pDog" class="sprite" width="34" height="36"></canvas>
+      <div class="p-head-main">
+        <div class="p-title" id="pTitle"></div>
+        <div class="p-sub" id="pSub"></div>
+      </div>
+      <div class="p-streak"><b id="pStreak">0</b><span id="pStreakL"></span></div>
+    </div>
+    <nav class="p-tabs" id="pTabs"></nav>
+  </header>
+  <main id="view"></main>
+  <div id="pNote" hidden></div>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <canvas id="fx"></canvas>
+  <script src="core.js"></script>
+  <script src="sprites.js"></script>
+  <script src="fx.js"></script>
+  <script src="poster.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
